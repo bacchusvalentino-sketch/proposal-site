@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Someone Special 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      color: #ff4d88;
+      margin-top: 30px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 30px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .message {
+      padding: 20px;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      margin: 10px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .yes { background: #ff4d88; color: white; }
+    .no { background: #ccc; position: absolute; }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      color: #ff0066;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hey ❤️</h1>
+
+  <section class="gallery">
+    <img src="https://via.placeholder.com/300x200">
+    <img src="https://via.placeholder.com/300x200">
+    <img src="https://via.placeholder.com/300x200">
+    <img src="https://via.placeholder.com/300x200">
+  </section>
+
+  <div class="message">
+    <p>
+      Every moment with you means something to me... 💫<br><br>
+      So I just want to ask you...
+    </p>
+
+    <h2>Will you be mine? 💖</h2>
+
+    <button class="btn yes" onclick="sendResponse('Yes ❤️')">Yes</button>
+    <button id="noBtn" class="btn no">No</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    // Make NO button run away 😄
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    function sendResponse(answer) {
+      document.getElementById('result').innerText = "You selected: " + answer;
+
+      // 🎉 Confetti when YES
+      if (answer.includes('Yes')) {
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      }
+
+      // Send response to your email using Formspree
+      fetch("https://formspree.io/f/your-form-id", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          response: answer
+        })
+      });
+    }
+  </script>
+
+</body>
+</html>
